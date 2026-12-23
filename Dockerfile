@@ -2,7 +2,7 @@
 # Alpine (not distroless): the deploy readiness gate runs `wget` INSIDE the
 # container, so busybox must be present. Runs as root because the container
 # binds :80 to match the cloudflared ingress origin (http://pms-dummy:80).
-FROM golang:1.26 AS build
+FROM golang:1.27 AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
